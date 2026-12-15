@@ -1,0 +1,32 @@
+name: Test Checkout Specific Branch
+
+on:
+  push:
+    branches:
+      - dev
+      - staging
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: staging
+
+      - name: Print Branch Information
+        run: |
+          echo "Triggered by branch: ${{ github.ref_name }}"
+          echo "Checked out branch: $(git branch --show-current)"
+
+          echo "Content of test-file:"
+          cat test-file
+
+          echo "Checking random-file:"
+          if [ -f random-file ]; then
+            echo "random-file exists"
+          else
+            echo "random-file does not exist"
+          fi
